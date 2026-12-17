@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workplace Wellbeing — Correlation Analysis</title>
+<style>
+:root { color-scheme: light; --ink:#202124; --muted:#5f6368; --line:#d8dce2; --red:#d71920; --red-bg:#e60000; --pale:#eef1f5; }
+* { box-sizing:border-box; }
+body { margin:0; padding:24px; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#fff; line-height:1.45; }
+main { max-width:1500px; margin:0 auto; }
+h1 { font-size:1.55rem; margin:0 0 8px; }
+.intro { color:var(--muted); margin:0 0 20px; }
+.tabs { display:flex; gap:8px; border-bottom:1px solid var(--line); margin:0 0 18px; }
+.tab { appearance:none; border:1px solid var(--line); border-bottom:0; background:#f4f5f7; color:var(--ink); padding:11px 17px; border-radius:8px 8px 0 0; font-size:1rem; cursor:pointer; }
+.tab[aria-selected="true"] { background:#fff; font-weight:700; border-top:3px solid #333; padding-top:9px; }
+.panel[hidden] { display:none; }
+.note { margin:0 0 14px; color:var(--muted); font-size:.94rem; }
+.legend { display:inline-flex; align-items:center; gap:8px; margin:0 0 14px; font-weight:700; }
+.swatch { display:inline-block; width:17px; height:17px; background:var(--red-bg); border:1px solid #a40000; }
+.table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; }
+table { border-collapse:collapse; width:100%; min-width:1000px; font-size:.9rem; }
+th,td { border:1px solid var(--line); padding:8px 9px; text-align:center; }
+thead th { background:#f1f3f5; position:sticky; top:0; }
+th.question { text-align:left; min-width:360px; max-width:480px; font-weight:600; }
+td.threshold { background:var(--red-bg); color:#fff; font-weight:700; }
+td.diagonal { background:#d9e1f2; color:#404040; font-weight:700; }
+#review table { min-width:1100px; }
+#review td:nth-child(3), #review td:nth-child(4), #review td:nth-child(5) { text-align:left; min-width:260px; }
+footer { margin-top:18px; color:var(--muted); font-size:.85rem; }
+@media(max-width:650px) { body { padding:14px; } h1 { font-size:1.25rem; } .tab { padding:9px 11px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Workplace Wellbeing: Correlation Analysis</h1>
+<p class="intro">Explore the correlation matrix and the review of question pairs meeting the specified threshold.</p>
+<div class="tabs" role="tablist" aria-label="Analysis views">
+<button class="tab" id="tab-matrix" role="tab" aria-selected="true" aria-controls="matrix" tabindex="0">Correlation Matrix</button>
+<button class="tab" id="tab-review" role="tab" aria-selected="false" aria-controls="review" tabindex="-1">Outlier Review</button>
+</div>
+<section class="panel" id="matrix" role="tabpanel" aria-labelledby="tab-matrix">
+<p class="legend"><span class="swatch" aria-hidden="true"></span> Red = correlation of +0.49 or higher, or −0.49 or lower (|r| ≥ 0.49)</p>
+<p class="note">Gray cells are self-correlations (the diagonal). All other correlations below the threshold are uncolored.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Question (row) ↓ / Correlation with →</th><th scope='col'>EJ</th><th scope='col'>EK</th><th scope='col'>EL</th><th scope='col'>EM</th><th scope='col'>EN</th><th scope='col'>EO</th><th scope='col'>EP</th><th scope='col'>EQ</th><th scope='col'>ER</th><th scope='col'>ES</th><th scope='col'>ET</th></tr></thead>
+<tbody><tr><th scope='row' class='question'>I feel I have the resources (time, tools, support) I need to manage stress at work.</th><td class='diagonal'>1.00</td><td class=''>-0.34</td><td class=''>0.35</td><td class=''>0.46</td><td class=''>0.12</td><td class=''>0.48</td><td class='threshold'>0.51</td><td class=''>0.41</td><td class=''>0.26</td><td class=''>0.40</td><td class='threshold'>0.49</td></tr><tr><th scope='row' class='question'>I feel supported by my supervisor in maintaining my well-being.</th><td class=''>-0.34</td><td class='diagonal'>1.00</td><td class=''>-0.43</td><td class=''>-0.35</td><td class=''>0.22</td><td class=''>-0.37</td><td class=''>-0.20</td><td class=''>-0.12</td><td class=''>-0.31</td><td class=''>-0.18</td><td class=''>-0.40</td></tr><tr><th scope='row' class='question'>I feel supported by my colleagues in maintaining my well-being.</th><td class=''>0.35</td><td class=''>-0.43</td><td class='diagonal'>1.00</td><td class=''>0.40</td><td class=''>-0.08</td><td class=''>0.49</td><td class=''>0.32</td><td class=''>0.26</td><td class=''>0.37</td><td class=''>0.27</td><td class='threshold'>0.52</td></tr><tr><th scope='row' class='question'>I feel comfortable using wellness resources (EAP, flexible schedules, etc.) without stigma.</th><td class=''>0.46</td><td class=''>-0.35</td><td class=''>0.40</td><td class='diagonal'>1.00</td><td class=''>-0.02</td><td class=''>0.37</td><td class=''>0.29</td><td class=''>0.26</td><td class=''>0.30</td><td class=''>0.22</td><td class=''>0.40</td></tr><tr><th scope='row' class='question'>I can rely on my team when I&#x27;m under pressure.</th><td class=''>0.12</td><td class=''>0.22</td><td class=''>-0.08</td><td class=''>-0.02</td><td class='diagonal'>1.00</td><td class=''>0.11</td><td class=''>0.15</td><td class=''>0.10</td><td class=''>0.06</td><td class=''>0.11</td><td class=''>0.10</td></tr><tr><th scope='row' class='question'>I feel as though the resources and supports available to me adequately meet my needs.</th><td class=''>0.48</td><td class=''>-0.37</td><td class=''>0.49</td><td class=''>0.37</td><td class=''>0.11</td><td class='diagonal'>1.00</td><td class='threshold'>0.56</td><td class=''>0.34</td><td class=''>0.48</td><td class=''>0.42</td><td class='threshold'>0.76</td></tr><tr><th scope='row' class='question'>I feel motivated and energized by my work.</th><td class='threshold'>0.51</td><td class=''>-0.20</td><td class=''>0.32</td><td class=''>0.29</td><td class=''>0.15</td><td class='threshold'>0.56</td><td class='diagonal'>1.00</td><td class='threshold'>0.61</td><td class=''>0.45</td><td class='threshold'>0.52</td><td class='threshold'>0.59</td></tr><tr><th scope='row' class='question'>I have been less effective at work because of exhaustion or stress.</th><td class=''>0.41</td><td class=''>-0.12</td><td class=''>0.26</td><td class=''>0.26</td><td class=''>0.10</td><td class=''>0.34</td><td class='threshold'>0.61</td><td class='diagonal'>1.00</td><td class=''>0.32</td><td class='threshold'>0.63</td><td class=''>0.41</td></tr><tr><th scope='row' class='question'>I am able to maintain a healthy work-life balance.</th><td class=''>0.26</td><td class=''>-0.31</td><td class=''>0.37</td><td class=''>0.30</td><td class=''>0.06</td><td class=''>0.48</td><td class=''>0.45</td><td class=''>0.32</td><td class='diagonal'>1.00</td><td class=''>0.37</td><td class='threshold'>0.60</td></tr><tr><th scope='row' class='question'>When challenges arise at work, I feel confident in my ability to cope effectively.</th><td class=''>0.40</td><td class=''>-0.18</td><td class=''>0.27</td><td class=''>0.22</td><td class=''>0.11</td><td class=''>0.42</td><td class='threshold'>0.52</td><td class='threshold'>0.63</td><td class=''>0.37</td><td class='diagonal'>1.00</td><td class='threshold'>0.50</td></tr><tr><th scope='row' class='question'>Seasonal changes (such as daylight, weather, or temperature) affect my overall well-being.</th><td class='threshold'>0.49</td><td class=''>-0.40</td><td class='threshold'>0.52</td><td class=''>0.40</td><td class=''>0.10</td><td class='threshold'>0.76</td><td class='threshold'>0.59</td><td class=''>0.41</td><td class='threshold'>0.60</td><td class='threshold'>0.50</td><td class='diagonal'>1.00</td></tr></tbody>
+</table></div>
+</section>
+<section class="panel" id="review" role="tabpanel" aria-labelledby="tab-review" hidden>
+<p class="note">Question pairs meeting the existing review threshold (absolute r ≥ 0.49), ranked by correlation strength.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Rank</th><th>Correlation</th><th>Question 1</th><th>Question 2</th><th>Why this pair may be worth examining</th></tr></thead>
+<tbody><tr><td>1</td><td class='threshold'>0.76</td><td>EO: I feel as though the resources and supports available to me adequately meet my needs.</td><td>ET: Seasonal changes (such as daylight, weather, or temperature) affect my overall well-being.</td><td>Strongest relationship in this set. Explore whether seasonal changes are linked to employees&#x27; perceptions that available resources meet their needs. This may point to a need for more seasonally responsive supports; the correlation alone does not establish that.</td></tr><tr><td>2</td><td class='threshold'>0.63</td><td>EQ: I have been less effective at work because of exhaustion or stress.</td><td>ES: When challenges arise at work, I feel confident in my ability to cope effectively.</td><td>Confidence in coping and reduced effectiveness due to exhaustion/stress move together. Examine whether employees who feel capable of coping are nevertheless experiencing meaningful work impairment, and whether coping confidence is masking unmet support needs.</td></tr><tr><td>3</td><td class='threshold'>0.61</td><td>EP: I feel motivated and energized by my work.</td><td>EQ: I have been less effective at work because of exhaustion or stress.</td><td>Motivation/energy and reduced effectiveness due to exhaustion or stress move together. This is worth probing because employees may feel engaged or energized while also experiencing strain and reduced effectiveness. Consider whether high engagement is coexisting with overextension.</td></tr><tr><td>4</td><td class='threshold'>0.60</td><td>ER: I am able to maintain a healthy work-life balance.</td><td>ET: Seasonal changes (such as daylight, weather, or temperature) affect my overall well-being.</td><td>Seasonal effects on well-being are associated with work-life balance. Explore whether particular seasons make it harder to maintain balance, and whether scheduling or other supports could be adjusted at those times.</td></tr><tr><td>5</td><td class='threshold'>0.59</td><td>EP: I feel motivated and energized by my work.</td><td>ET: Seasonal changes (such as daylight, weather, or temperature) affect my overall well-being.</td><td>Motivation/energy and seasonal effects on well-being are associated. Explore whether seasonal changes coincide with shifts in energy or motivation for some employees.</td></tr><tr><td>6</td><td class='threshold'>0.56</td><td>EO: I feel as though the resources and supports available to me adequately meet my needs.</td><td>EP: I feel motivated and energized by my work.</td><td>Perceived adequacy of resources/supports is associated with motivation and energy. This may help identify whether employees&#x27; experience of available supports is connected to how energized they feel at work.</td></tr><tr><td>7</td><td class='threshold'>0.52</td><td>EP: I feel motivated and energized by my work.</td><td>ES: When challenges arise at work, I feel confident in my ability to cope effectively.</td><td>Motivation/energy and confidence in coping are associated. This may be a useful strength to understand and preserve; consider what workplace conditions support both.</td></tr><tr><td>8</td><td class='threshold'>0.52</td><td>EL: I feel supported by my colleagues in maintaining my well-being.</td><td>ET: Seasonal changes (such as daylight, weather, or temperature) affect my overall well-being.</td><td>Colleague support and seasonal effects on well-being are associated. Consider whether team connection buffers seasonal challenges, or whether employees experiencing seasonal effects also report different levels of colleague support. Check item-level response patterns before drawing conclusions.</td></tr><tr><td>9</td><td class='threshold'>0.51</td><td>EJ: I feel I have the resources (time, tools, support) I need to manage stress at work.</td><td>EP: I feel motivated and energized by my work.</td><td>Perceived access to resources for managing stress is associated with motivation and energy. This may point to the value of ensuring employees have practical time, tools, and support.</td></tr><tr><td>10</td><td class='threshold'>0.50</td><td>ES: When challenges arise at work, I feel confident in my ability to cope effectively.</td><td>ET: Seasonal changes (such as daylight, weather, or temperature) affect my overall well-being.</td><td>Coping confidence and seasonal effects on well-being are associated, but the relationship is close to the review threshold. Examine only alongside the underlying response distributions and other seasonal findings.</td></tr><tr><td>11</td><td class='threshold'>0.49</td><td>EJ: I feel I have the resources (time, tools, support) I need to manage stress at work.</td><td>ET: Seasonal changes (such as daylight, weather, or temperature) affect my overall well-being.</td><td>Perceived resources for managing work stress and seasonal effects on well-being are associated. Consider whether existing resources address seasonal changes in employees&#x27; needs.</td></tr><tr><td>HOW TO INTERPRET THESE RESULTS</td><td class=''></td><td></td><td></td><td></td></tr><tr><td>• These are associations, not evidence that one factor causes another. The correlation does not show whether employees agree or disagree with either statement.</td><td class=''></td><td></td><td></td><td></td></tr><tr><td>• All 11 pairs meeting the ±0.49 threshold are positive. No negative pair meets the threshold.</td><td class=''></td><td></td><td></td><td></td></tr><tr><td>• Some items are not straightforwardly positive or negative. In particular, EQ describes reduced effectiveness due to exhaustion/stress, while ET describes seasonal effects without specifying whether those effects are beneficial or harmful.</td><td class=''></td><td></td><td></td><td></td></tr><tr><td>• To identify actual areas of concern or opportunities for improvement, review the response distributions/average scores for each question and compare them across relevant employee groups or burnout categories. A high positive correlation alone is not a problem indicator.</td><td class=''></td><td></td><td></td><td></td></tr></tbody>
+</table></div>
+</section>
+<footer>Correlation indicates association, not causation. A high positive correlation does not by itself establish whether either response represents a concern or an opportunity.</footer>
+</main>
+<script>
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+function activate(tab) {
+  tabs.forEach(t => {
+    const active = t === tab;
+    t.setAttribute('aria-selected', String(active));
+    t.tabIndex = active ? 0 : -1;
+  });
+  panels.forEach(p => p.hidden = p.id !== tab.getAttribute('aria-controls'));
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => activate(tab));
+  tab.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      activate(next); next.focus();
+    }
+  });
+});
+</script>
+</body>
+</html>
